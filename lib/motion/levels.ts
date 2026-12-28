@@ -35,11 +35,6 @@ export function levelPosition(progress: number, levels: number): number {
   return Math.max(0, Math.min(LAST_MOMENT, progress)) * levels;
 }
 
-/** The crowd lights up one ring per level and its first level is "nobody yet", so its parts run one level behind. */
-export function litLevelFor(sceneName: SceneName, level: number): number {
-  return sceneName === "devfortress" ? level - 1 : level;
-}
-
 /** Albedo draws the visitors' routes while its second level goes by. */
 export function trailProgress(level: number, position: number): number {
   if (level !== ALBEDO_ROUTES_LEVEL) return 1;

@@ -2,8 +2,8 @@ import { devfortress } from "@/content/site";
 import { Drawing } from "../Drawing";
 import { ShowcaseDetails, ShowcaseHead, ShowcaseSection } from "../Showcase";
 
-/** Nobody lit yet, then one ring of the crowd per level. */
-const CROWD_LEVELS = 7;
+/** The bare podium, its cables, three pieces of the product page, the servers cooling down and the finished scene. */
+const PODIUM_LEVELS = 7;
 
 export function DevFortress() {
   return (
@@ -11,8 +11,8 @@ export function DevFortress() {
       <div className="wrap wrap-head">
         <ShowcaseHead showcase={devfortress} />
       </div>
-      <div className="crowd" data-scene="devfortress" data-levels={CROWD_LEVELS}>
-        <Drawing name="devfortress-crowd" />
+      <div className="podium" data-scene="devfortress" data-levels={PODIUM_LEVELS}>
+        <Drawing name="devfortress-podium" />
       </div>
       <div className="wrap wrap-body">
         <ShowcaseDetails showcase={devfortress} />
