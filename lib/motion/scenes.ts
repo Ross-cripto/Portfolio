@@ -1,6 +1,6 @@
 /** A scene is a part of the page that advances through levels with the scroll. */
 
-import { cameraOffset, litLevelFor, SCENE_NAMES, type SceneName } from "./levels.ts";
+import { cameraOffset, SCENE_NAMES, type SceneName } from "./levels.ts";
 
 export type Scene = {
   readonly element: HTMLElement;
@@ -45,12 +45,12 @@ export function createScene(element: HTMLElement): Scene | null {
   };
 }
 
-function markPart(part: HTMLElement | SVGElement, litLevel: number): void {
+function markPart(part: HTMLElement | SVGElement, level: number): void {
   const partLevel = Number(part.dataset.level);
-  part.classList.toggle("is-current", partLevel === litLevel);
-  part.classList.toggle("is-done", partLevel < litLevel);
-  part.classList.toggle("is-next", partLevel > litLevel);
-  part.querySelector(":scope > button")?.setAttribute("aria-pressed", String(partLevel === litLevel));
+  part.classList.toggle("is-current", partLevel === level);
+  part.classList.toggle("is-done", partLevel < level);
+  part.classList.toggle("is-next", partLevel > level);
+  part.querySelector(":scope > button")?.setAttribute("aria-pressed", String(partLevel === level));
 }
 
 // The two hop animations are identical: swapping the class is what restarts the hop on every step.
@@ -78,8 +78,7 @@ export function moveCamera(scene: Scene, isPinnedLayout: boolean): void {
 export function showLevel(scene: Scene, level: number, isPinnedLayout: boolean): boolean {
   if (level === scene.level) return false;
   scene.level = level;
-  const litLevel = litLevelFor(scene.name, level);
-  for (const part of scene.parts) markPart(part, litLevel);
+  for (const part of scene.parts) markPart(part, level);
   for (const note of scene.notes) note.style.display = Number(note.dataset.onlyLevel) === level ? "" : "none";
   if (scene.name === "alamops") moveRobot(scene, level);
   moveCamera(scene, isPinnedLayout);
