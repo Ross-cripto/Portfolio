@@ -1,52 +1,56 @@
-# Rosniel Miguel — portfolio
+# Rosniel Allesta, portfolio
 
-A single sheet of paper on a watercolor wall. Work, projects and toolbox as photo-stack rows,
-each opening a small entry page. Built with Next.js.
+One page about a Product Engineer: the four layers of a product, one full-colour section per job
+and product, and scenes that advance with the scroll.
 
 **Live:** https://portfolio-ross.vercel.app
 
 ## Stack
 
-- **Next.js 15** (App Router, fully static — every route is prerendered)
-- **React 19**, **TypeScript** (strict)
-- `next/font` for Inter + Fraunces (variable axes), `next/image` for the screenshots
-- Plain CSS in `app/globals.css` — no UI library, no CSS framework
+- **Next.js 15** (App Router, static), **React 19**, **TypeScript** (strict)
+- `next/font` for Funnel Display and Funnel Sans, `next/image` for the product captures
+- Plain CSS in `app/globals.css` and plain DOM scripts for the motion: no UI or animation library
+- Vercel Web Analytics
 
 ## Where things live
 
 | Path | What |
 | --- | --- |
-| `content/site.ts` | **All content** — profile, jobs, projects, toolbox areas, links. Edit this to update the site. |
-| `app/page.tsx` | Home: header + every section |
-| `app/[section]/page.tsx` | A section on its own page (`/projects`, `/toolbox`, …) — the "More" destination |
-| `app/[section]/[slug]/page.tsx` | Entry pages (`/projects/goza`, `/work/alamops`, …) |
-| `components/` | `Stack` (photo pile), `Row`, `Board` (toolbox pinboard), `Entry`, `Wall` (background), `Signature`, `TransitionLink`… |
-| `components/marks.tsx` | The tiny brand-coloured tool "photos" |
-| `components/art.tsx` | Generated tiles for rows without a screenshot |
-| `lib/rng.ts` | Seeded RNG — every tilt/offset derives from the slug, so SSR and client agree |
-| `public/shots/` | Project screenshots (480px, JPEG) |
+| `content/site.ts` | **All the copy**: profile, layers, jobs, products, tools and labels |
+| `components/` | The page, rendered on the server. `PageMotion.tsx` is the only client component |
+| `drawings/` | One SVG per drawing, put into the HTML when the site is built; `drawings/tools/` has the technology icons |
+| `images/` | Product captures |
+| `lib/motion/` | Everything that moves: pure logic (levels, poses, routes) and what touches the page |
+| `tests/` | Tests of the pure logic, of the drawing's parts and of the pinned layout |
 
-## Motion (mirrors the reference)
+`public/Rosniel-Allesta-CV.pdf` repeats the copy and dates of `content/site.ts` and must change with it.
 
-- Entrance: `fade-in-blur` .35s `cubic-bezier(.34,1.3,.64,1)`, delay `.15s + n × 65ms`; polaroids pop in at `+60ms`.
-- Hover a row: everything else blurs `2.7px` at 40% opacity; the photo stack fans out; singles tilt.
-- Route changes: the leaving view blurs out (`TransitionLink`), the entering one staggers in.
+## How a scene works
+
+An element with `data-scene` and `data-levels` is a scene. The scroll position picks a level, and
+every element inside it with `data-level` is marked `is-done`, `is-current` or `is-next`; the
+styles do the rest. The sections stay pinned only under the condition in `lib/motion/media.ts`,
+which the stylesheet repeats. With reduced motion or without scripts, every scene shows complete
+and still.
+
+`data-only-level` shows an element on that level alone, `data-camera` lists the horizontal centre
+of each level in percent, `data-pin` marks a second element that can stay pinned, and `data-pick`
+and `data-pause` are the hero's buttons.
 
 ## Develop
 
 ```bash
 pnpm install
 pnpm dev        # http://localhost:3000
-pnpm build      # static build
+pnpm test
 pnpm lint && pnpm typecheck
+pnpm build
 ```
 
-## Adding a project
+## Credits
 
-Append an object to `sections[projects].items` in `content/site.ts`. Give it a `shot`
-(drop a 480px JPEG in `public/shots/`) or an `art` tile; the row, the entry page, the
-sitemap and metadata are generated from it.
+The shop footage in the Albedo captures is from Intel IoT DevKit, CC BY 4.0.
 
 ## License
 
-MIT — see `LICENSE.TXT`.
+MIT, see `LICENSE.TXT`.
