@@ -1,6 +1,6 @@
 /** Scroll position to level, without touching the page. */
 
-export const SCENE_NAMES = ["hero", "devfortress", "alamops", "innovacion-fiscal", "albedo"] as const;
+export const SCENE_NAMES = ["hero", "fanstories", "alamops", "innovacion-fiscal", "albedo"] as const;
 
 export type SceneName = (typeof SCENE_NAMES)[number];
 

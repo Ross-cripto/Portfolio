@@ -4,7 +4,7 @@ import { PageMotion } from "@/components/PageMotion";
 import { Alamops } from "@/components/showcases/Alamops";
 import { Albedo } from "@/components/showcases/Albedo";
 import { BetterLive } from "@/components/showcases/BetterLive";
-import { DevFortress } from "@/components/showcases/DevFortress";
+import { Fanstories } from "@/components/showcases/Fanstories";
 import { InnovacionFiscal } from "@/components/showcases/InnovacionFiscal";
 import { Summary } from "@/components/Summary";
 
@@ -14,7 +14,7 @@ export default function Page() {
       <Hero />
       <main>
         <Summary />
-        <DevFortress />
+        <Fanstories />
         <Alamops />
         <InnovacionFiscal />
         <BetterLive />
