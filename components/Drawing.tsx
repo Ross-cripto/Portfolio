@@ -9,7 +9,7 @@ export type DrawingName =
   | "layer-interface"
   | "layer-systems"
   | "layer-ai"
-  | "devfortress-podium"
+  | "fanstories-podium"
   | "alamops-agent"
   | "innovacion-fiscal-line"
   | "albedo-overlay"

@@ -8,7 +8,7 @@ export const profile = {
   role: "Product Engineer",
   lede: "I work across the whole product: the idea, the interface, the systems behind it and the AI inside it.",
   ledeMore:
-    "Since 2022 that has taken me from tax automation to cloud infrastructure to a creator platform used by millions. Today I build Fanstories at DevFortress, and BetterLive, a company of my own.",
+    "Since 2022 that has taken me from tax automation to cloud infrastructure to a creator platform used by millions. Today I build Fanstories, and BetterLive, a company of my own.",
   email: "r16221639@gmail.com",
   github: "https://github.com/Ross-cripto",
   linkedin: "https://www.linkedin.com/in/rosniel-allesta/",
@@ -73,7 +73,7 @@ export const TOOLS: Record<ToolId, Tool> = TOOL_TABLE;
 
 export const toolListLabel = "Built with";
 
-export type ShowcaseId = "devfortress" | "alamops" | "innovacion-fiscal" | "betterlive" | "albedo";
+export type ShowcaseId = "fanstories" | "alamops" | "innovacion-fiscal" | "betterlive" | "albedo";
 
 /** `lead` is the bold part; `rest` starts with its own space or comma. */
 export type Highlight = { lead: string; rest: string };
@@ -91,10 +91,10 @@ export type ShowcaseRecord = {
   tools: readonly ToolId[];
 };
 
-export const devfortress: ShowcaseRecord = {
-  id: "devfortress",
-  name: "DevFortress",
-  oneLine: "Fanstories, a subscription platform for creators.",
+export const fanstories: ShowcaseRecord = {
+  id: "fanstories",
+  name: "Fanstories",
+  oneLine: "Subscription platform for creators.",
   role: "Full Stack Developer",
   period: "Feb 2026 – present",
   rowColor: "#CDBFFF",
@@ -200,7 +200,7 @@ export const albedoKeyPhrases = [
   { phrase: "where they stopped", after: "." },
 ];
 
-export const experience = [devfortress, alamops, innovacionFiscal];
+export const experience = [fanstories, alamops, innovacionFiscal];
 
 export const products = [betterlive, albedo];
 
